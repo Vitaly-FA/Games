@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="ru"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Игры</title><meta name="color-scheme" content="dark">
+<script src="https://telegram.org/js/telegram-web-app.js"></script>
+<style>
+:root{box-sizing:border-box}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;background:#05050f;color:#fff;font-family:system-ui,sans-serif;
+ display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;
+ padding:max(20px,env(safe-area-inset-top)) 20px max(20px,env(safe-area-inset-bottom))}
+h1{margin:0 0 6px;font-size:28px;letter-spacing:3px;color:#00d4ff;text-shadow:0 0 14px #00d4ff88}
+a{display:block;width:100%;max-width:360px;padding:22px;border-radius:14px;text-decoration:none;color:#fff;
+ background:#0d0d24;border:2px solid var(--c);box-shadow:0 0 18px var(--c);text-align:center}
+a:active{transform:scale(.97)}
+a b{display:block;font-size:22px;margin-bottom:4px}
+a span{font-size:13px;color:#9aa}
+</style></head><body>
+<h1>ВЫБЕРИ ИГРУ</h1>
+<a href="https://t.me/izi_games_bot/arkanoid" style="--c:#ff2d55"><b>🧱 Арканоид</b><span>Неоновый Breakout с бонусами</span></a>
+<a href="https://t.me/izi_games_bot/riverride" style="--c:#30e060"><b>✈️ River Ride</b><span>Лети над рекой и взрывай мосты</span></a>
+<script>
+// Внутри Telegram открываем ссылки через его API, иначе — обычный переход
+const tg=window.Telegram&&Telegram.WebApp;
+if(tg){tg.ready();tg.expand();
+ document.querySelectorAll('a').forEach(a=>a.addEventListener('click',e=>{e.preventDefault();tg.openTelegramLink(a.href)}))}
+</script>
+</body></html>
